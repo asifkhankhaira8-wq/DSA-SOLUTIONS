@@ -12,7 +12,8 @@ public:
         int path2 = INT_MAX;
         auto element = upper_bound(arr2.begin(), arr2.end(), prev);
         if(element != arr2.end()) {
-            int val = *element;
+            int i = element-arr2.begin();
+            int val=arr2[i];
             int temp = fun(idx+1, arr1, arr2, val);
             if(temp != INT_MAX)
                 path2 = 1 + temp;
