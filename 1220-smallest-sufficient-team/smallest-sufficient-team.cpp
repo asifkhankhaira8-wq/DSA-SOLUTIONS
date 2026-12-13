@@ -4,6 +4,7 @@ int n;
 vector<int>ans;
 vector<int>skills;
 int target;
+ vector<vector<int>> t;
 void fun(int i,vector<int>&temp,int mask){
      if(i>=n){
        if(mask==target){ 
@@ -12,12 +13,17 @@ void fun(int i,vector<int>&temp,int mask){
         }}
         return ;
      }
+     if(t[i][mask] != -1) {
+            if(t[i][mask] <= temp.size())
+               return ; 
+        }
      if(ans.size()!=0 && temp.size()>ans.size()) return;
      fun(i+1,temp,mask);
      if((mask | skills[i])!=mask){
         temp.push_back(i);
         fun(i+1,temp,mask | skills[i]);
         temp.pop_back();
+        t[i][mask] = (temp.size() != 0 ) ? temp.size() : -1;
      }
 
 }
@@ -35,6 +41,7 @@ void fun(int i,vector<int>&temp,int mask){
         skills.push_back(base);
      }
       target = (1 << req_skills.size()) - 1;
+     t.resize(62, vector<int>(target+1, -1));
       vector<int>temp;
       fun(0,temp,0);
       return ans;
