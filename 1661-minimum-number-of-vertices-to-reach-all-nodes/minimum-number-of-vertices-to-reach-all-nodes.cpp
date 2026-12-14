@@ -1,10 +1,10 @@
 class Solution {
 public:
     vector<int> findSmallestSetOfVertices(int n, vector<vector<int>>& edges) {
-        vector<vector<int>>adj(n);
+       // vector<vector<int>>adj(n);
         vector<int>indegree(n,0);
         for(auto it:edges){
-            adj[it[0]].push_back(it[1]);
+          //  adj[it[0]].push_back(it[1]);
             indegree[it[1]]++;
         }
         vector<int>ans;
