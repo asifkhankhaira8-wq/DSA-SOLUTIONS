@@ -1,22 +1,27 @@
 class Solution {
 public:
-bool wordBreak(string s, vector<string>& wordDict) {
-int n = s.size();
- unordered_set<string> dict(wordDict.begin(), wordDict.end());
-    vector<bool> dp(n + 1, false);
-    dp[n] = true;
-    for (int idx = n - 1; idx >= 0; idx--) {
-        string temp = "";
-        for (int i = idx; i < n; i++) {
-            temp += s[i];
-            if (dict.count(temp) && dp[i + 1]) {
-                dp[idx] = true;
-                break;
-            }
-        }
+bool check(string d,int i,string s){
+    if((s.size()-i)<d.size()) return false;
+    for(int j=0;j<d.size();j++){
+           if(d[j]!=s[i+j]) return false;
     }
-
-    return dp[0];
+    return true;
 }
-
+vector<int>dp;
+bool fun(int i,string s,vector<string>& wordDict){
+    if(i>=s.size()) return true;
+    if(dp[i]!=-1) return dp[i];
+    bool b=false;
+    for(auto it:wordDict){
+          if(check(it,i,s)){
+           b = b || fun(i+it.size(),s,wordDict);
+          }
+    }
+    return dp[i]=b;
+}
+    bool wordBreak(string s, vector<string>& wordDict) {
+        int n=s.size();
+        dp.resize(n,-1);
+        return fun(0,s,wordDict);
+    }
 };
