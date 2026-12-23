@@ -1,5 +1,7 @@
 class Graph {
 public:
+        vector<int>dist;
+ priority_queue<pair<int,int>,vector<pair<int,int>>,greater<pair<int,int>>>pq;
     vector<vector<pair<int,int>>>adj;
     int len;
     Graph(int n, vector<vector<int>>& edges) {
@@ -13,9 +15,10 @@ public:
         adj[edge[0]].push_back({edge[1],edge[2]});
     }
     int shortestPath(int node1, int node2) {
-        priority_queue<pair<int,int>,vector<pair<int,int>>,greater<pair<int,int>>>pq;
+        dist.assign(len,INT_MAX);
+        pq={};
         pq.push({0,node1});
-        vector<int>dist(len,INT_MAX);
+        dist[node1]=0;
         while(!pq.empty()){
             auto [wt,node]=pq.top();
             pq.pop();
