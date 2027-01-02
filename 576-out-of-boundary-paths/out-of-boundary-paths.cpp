@@ -20,10 +20,28 @@ vector<vector<vector<int>>>dp;
 
   }
     int findPaths(int m, int n, int maxMove, int startRow, int startColumn) {
-        dp.assign(m,vector<vector<int>>(n,vector<int>(maxMove+1,-1)));
+        dp.assign(m,vector<vector<int>>(n,vector<int>(maxMove+1,0)));
         N=m;
         M=n;
-        return fun(startRow,  startColumn,maxMove);
+       // return fun(startRow,startColumn,maxMove);
+                for(int moves=1;moves<=maxMove;moves++){
+        for(int x=0;x<N;x++){
+            for(int y=0;y<M;y++){
+     int ways=0;
+     for(int i=0;i<4;i++){
+        int nx=x+dx[i];
+        int ny=y+dy[i];
+        bool b= (nx>=0 && nx<N && ny>=0 && ny<M);
+        if(b)  ways=(ways+dp[nx][ny][moves-1])%MOD;
+        else ways=(ways+1)%MOD;
+    }
+          dp[x][y][moves]=ways;
+
+                }
+
+            }
+        }
+        return dp[startRow][startColumn][maxMove];
 
         
     }
